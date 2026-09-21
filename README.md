@@ -2,9 +2,9 @@
 AI-Shell is a command-line interface powered by AI. It allows you to describe tasks in natural language, and the AI will generate and execute the necessary shell commands and scripts to accomplish them.
 
 ## Getting Started
-This project is configured to work with the Gemini CLI.
+This project is configured to work with AI harnesses.
 1.  **Shell Environment:** This workspace is optimized for the Fish shell.
-2.  **Configuration:** Ensure your environment is set up for Gemini CLI operations. Project-specific configurations and artifacts will be stored within the `.gemini` directory in this workspace.
+2.  **Configuration:** Ensure your environment is set up for AI harness operations.
 
 ## Features
 *   **Natural Language Commands:** Describe what you want to do in plain English.
@@ -91,7 +91,7 @@ print("Flattening complete.")
 
 ✦ I will now execute the script to move and rename the files.
 
-  ✓  Shell python3 ~/.gemini/tmp/ai-shell/flatten_novel.py
+  ✓  Shell python3 ~/.agents/tmp/ai-shell/flatten_novel.py
 
 ```sh
 ... first 58 lines hidden (Ctrl+O to show) ...
@@ -147,7 +147,7 @@ Moving: ~/Documents/Novel/More/Converse bites.docx
 
 ✦ I have successfully flattened the files, renamed them by converting path delimiters to commas, and corrected the ".doc.docx" extensions.
 
-  ✓  Shell rm ~/.gemini/tmp/ai-shell/flatten_novel.py
+  ✓  Shell rm ~/.agents/tmp/ai-shell/flatten_novel.py
 
 ✦ The files in ~/Documents/Novel and its subfolders have been flattened into ~/Documents/.
 
