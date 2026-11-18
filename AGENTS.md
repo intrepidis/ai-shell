@@ -15,7 +15,7 @@
 - **Safety:** The script is a no-op when not running as root, never hardcodes a username, and only recurses (`chown -R`) in `--full-home` mode. Do not substitute a manual `chown`; always use the script.
 
 ## Persistent Memory Workflow
-- **State Management:** Project-specific and global context should be managed using the `MEMORY.md` file.
+- **State Management:** Each request and its outcome should be written to the `MEMORY.md` file.
 - **Best Practice:** Critical project configurations, developer preferences, and workflow notes should be persisted to ensure continuity across sessions. Avoid storing transient data.
 
 ## AI-Shell Integration

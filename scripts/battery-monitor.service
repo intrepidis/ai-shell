@@ -3,7 +3,7 @@ Description=Battery level monitor with urgent notifications
 After=graphical-session.target
 
 [Service]
-ExecStart=/home/intrepidis/Code/ai-shell/battery-monitor.sh
+ExecStart=/home/intrepidis/Code/ai-shell/scripts/battery-monitor.sh
 Restart=on-failure
 RestartSec=30
 
