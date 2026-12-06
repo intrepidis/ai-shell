@@ -97,7 +97,7 @@ Let me try:
 
 Maybe the issue is that these files aren't accessible. Let me test reading os-release first. Actually let me just do a broad glob to test the tool.
 
-Wait, maybe I should reconsider. The environment is Linux with home /home/intrepidis. The working dir is /home/intrepidis/Code/ai-shell. The glob tool might be restricted to the workspace/working directory for safety. That would mean I can't access /usr/share. Hmm.
+Wait, maybe I should reconsider. The environment is Linux with home ~. The working dir is ~/Code/ai-shell. The glob tool might be restricted to the workspace/working directory for safety. That would mean I can't access /usr/share. Hmm.
 
 But the task requires investigating the system. If I can't run bash or read system files, I can't verify. Let me test what the glob tool can reach.
 

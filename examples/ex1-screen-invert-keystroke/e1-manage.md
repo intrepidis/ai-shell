@@ -163,7 +163,7 @@ Now I have clear facts:
 - Shell is fish, but the toggle script — the keybinding command will be run by gsd-media-keys, which uses /bin/sh typically, not fish. So the script itself should be written in a way that works when invoked. I'll write a bash/sh script with proper shebang, and the command in the keybinding will call the absolute path. The command runs in a non-interactive shell, so a #!/bin/bash script is fine.
 
 Now implement:
-1. Create script /home/intrepidis/bin/toggle-invert.sh (or somewhere). There's already /home/intrepidis/bin/foldl, so ~/bin is used. I'll put it in /home/intrepidis/bin/toggle-invert.sh.
+1. Create script ~/bin/toggle-invert.sh (or somewhere). There's already ~/bin/foldl, so ~/bin is used. I'll put it in ~/bin/toggle-invert.sh.
 
 The toggle logic from survey:
 INV=$(gsettings get org.gnome.desktop.a11y.applications screen-magnifier-enabled)
@@ -184,7 +184,7 @@ Need to make script executable, owned by user.
 So set:
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['.../custom0/', '.../custom1/', '.../custom2/']"
 gsettings set ...custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/ name 'Toggle Color Invert'
-gsettings set .../custom2/ command '/home/intrepidis/bin/toggle-invert.sh'
+gsettings set .../custom2/ command '~/bin/toggle-invert.sh'
 gsettings set .../custom2/ binding '<Super><Ctrl>c'
 
 The fallback note: Super+Ctrl chords may be intercepted by mutter. The survey suggested if fails, fall back. But let me try the requested one first. Actually, there's a known issue: GNOME Shell intercepts some Super combos. <Super><Ctrl>c — Ctrl is a modifier, so it's a chord, should be fine. The concern is <Super> alone or <Super> with a single key that GNOME reserves. Super+Ctrl+c should be safe enough.
@@ -214,7 +214,7 @@ Let me also think: the keybinding command path must be accessible. ~/bin might n
 Let me also ensure the script handles being run in sh. The build agent will write it. I'll specify #!/bin/bash and use bash.
 
 Let me write the build delegation prompt with all context (stateless). Include:
-- Environment: GNOME Shell Wayland, fish shell, user intrepidis, home /home/intrepidis, bin dir /home/intrepidis/bin exists (foldl present).
+- Environment: GNOME Shell Wayland, fish shell, user intrepidis, home ~, bin dir ~/bin exists (foldl present).
 - Existing custom keybindings list to preserve.
 - Script content.
 - gsettings commands.
@@ -280,7 +280,7 @@ Let me finalize todos.
 [✓] Verify the shortcut works
 Done. Super+Ctrl+C now toggles full-screen color inversion on your GNOME/Wayland desktop.
 What was set up:
-- /home/intrepidis/bin/toggle-invert.sh — toggles inversion via GNOME's a11y magnifier (invert-lightness + mag-factor 1.0, so it's a true negative filter, not a zoom).
+- ~/bin/toggle-invert.sh — toggles inversion via GNOME's a11y magnifier (invert-lightness + mag-factor 1.0, so it's a true negative filter, not a zoom).
 - New custom keybinding custom2 → <Super><Ctrl>c, registered under org.gnome.settings-daemon.plugins.media-keys, alongside your existing GPaste (custom0) and Foldl (custom1) bindings (those were preserved, not overwritten).
 How it works: press Super+Ctrl+C once to invert (negative), press again to revert. Exactly like Win+Ctrl+C on Windows 11.
 Two things to know:

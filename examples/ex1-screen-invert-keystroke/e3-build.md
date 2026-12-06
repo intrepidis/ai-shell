@@ -69,7 +69,7 @@ org.gnome.settings-daemon.peripherals.keyboard
 org.mate.accessibility-keyboard
 org.onboard.keyboard
 $ echo $HOME; echo $SHELL
-/home/intrepidis
+~
 /usr/bin/fish
 Thought: 223ms
 Let me also check the existing custom keybindings to see what they map to, so we can report the details.
@@ -81,7 +81,7 @@ $ echo "=== custom0 ===" && gsettings get org.gnome.settings-daemon.plugins.medi
 '<Super>v'
 === custom1 ===
 'Foldl'
-'/home/intrepidis/bin/foldl'
+'~/bin/foldl'
 '<Super>x'
 $ echo "=== Cinnamon media-keys keybindings ===" && gsettings list-keys org.cinnamon.settings-daemon.plugins.media-keys 2>/dev/null | head -20
 === Cinnamon media-keys keybindings ===
@@ -130,7 +130,7 @@ custom0
 custom1
 These are stored under org.gnome.settings-daemon.plugins.media-keys custom-keybindings with paths /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ and custom1/. Any new keybinding should be added as custom2/ using the same relocatable schema pattern.
 (d) User Info
-- Home: /home/intrepidis
+- Home: ~
 - Shell: /usr/bin/fish
 Bottom line: The AGENTS.md claim "GNOME on Wayland" is correct for the active session, even though Cinnamon schemas are present on the system (likely a Mint-heritage install with GNOME added later). For any color-inversion toggle implementation, use the GNOME Shell Wayland path: org.gnome.settings-daemon.plugins.media-keys custom keybindings + the org.gnome.desktop.a11y.magnifier or org.gnome.desktop.a11y.interface schemas.
 ▣  Build · DeepSeek V4 Flash · 18.5s
