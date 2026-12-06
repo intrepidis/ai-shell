@@ -15,8 +15,10 @@
 - **Safety:** The script is a no-op when not running as root, never hardcodes a username, and only recurses (`chown -R`) in `--full-home` mode. Do not substitute a manual `chown`; always use the script.
 
 ## Persistent Memory Workflow
-- **State Management:** Each request and its outcome should be written to the `MEMORY.md` file.
-- **Best Practice:** Critical project configurations, developer preferences, and workflow notes should be persisted to ensure continuity across sessions. Avoid storing transient data.
+- **Mandatory Memory Entry:** Every session that performs work or answers a substantive question MUST append a dated single-line outcome entry to the `MEMORY.md` file in the existing `(YYYY-MM-DD) ...` format before the turn ends. Do not defer it to a later session and do not wait for the user to ask.
+- **Responsibility:** The orchestrator is responsible for this entry even when all changes were made by subagents; subagents do not write it themselves.
+- **Verify Before Completion:** Before reporting completion, verify the entry was actually appended (e.g. read the last line of `MEMORY.md`), and restore ownership with `scripts/return-home-ownership.sh --path MEMORY.md` if the file was written as root.
+- **Content:** Record only durable facts: what was done, why, files/config changed, verification results, and anything explicitly left unverified. Avoid transient data.
 
 ## AI-Shell Integration
 To ensure optimal performance and seamless integration:
