@@ -1,16 +1,33 @@
 # AI-Shell
-AI-Shell is a command-line interface powered by AI. It allows you to describe tasks in natural language, and the AI will generate and execute the necessary shell commands and scripts to accomplish them.
-
-## Getting Started
-This project is configured to work with AI harnesses.
-1.  **Shell Environment:** This workspace is optimized for the Fish shell.
-2.  **Configuration:** Ensure your environment is set up for AI harness operations.
+AI-Shell is a command-line interface powered by AI. It allows you to describe tasks in natural language, and the AI will generate and execute the necessary shell commands and scripts to accomplish them. This workspace is set up for Linux with GNOME on Wayland and the Fish shell.
 
 ## Features
 *   **Natural Language Commands:** Describe what you want to do in plain English.
 *   **Local Execution:** All commands are executed safely within your local environment.
 *   **Intelligent Tooling:** The AI can write and execute scripts (like Python) when a simple shell command is not enough.
-*   **Persistent Memory:** The shell can remember project-specific configurations and preferences across sessions.
+*   **Persistent Memory:** The agent records what was done in [MEMORY.md](MEMORY.md), so later sessions can pick up from it.
+
+## Quick Start
+1.  Open an AI harness (e.g., OpenCode, Claude Code, Codex) in this folder. Supported harnesses read the agent instructions in [AGENTS.md](AGENTS.md) automatically (`CLAUDE.md`, `ANTIGRAVITY.md` and `.github/copilot-instructions.md` point to it).
+2.  Describe your task in plain English.
+3.  Review the proposed commands before they run.
+
+## Running Under sudo
+If you start your harness with `sudo`, the agent runs as root, and files it writes in your home directory become owned by root. The agent is instructed to hand them back to you with [scripts/return-home-ownership.sh](scripts/return-home-ownership.sh).
+
+If some files are still owned by root, run `/fix-home-ownership` in OpenCode (started with `sudo` in this folder). It changes the ownership of your **entire home directory** back to you, which can take a while.
+
+## Battery Monitor
+[scripts/battery-monitor.sh](scripts/battery-monitor.sh) shows a desktop notification, with a sound, when the battery falls to 20%, 10% and 5%. It uses `upower`, `notify-send` and `canberra-gtk-play`. The sound may not play if system sounds are disabled or muted.
+
+To run it as a user service:
+
+1.  Edit the `ExecStart=` line in [scripts/battery-monitor.service](scripts/battery-monitor.service). It is hardcoded to one user's home directory, so change it to the full path of `battery-monitor.sh` on your machine.
+2.  Enable and start the service, using the full path to the `.service` file:
+
+```sh
+systemctl --user enable --now /full/path/to/scripts/battery-monitor.service
+```
 
 ## Example of Usage 1
 Here's an example of what you can do with AI-Shell. The user provided the following prompt:
@@ -235,3 +252,15 @@ convert ~/Documents/Novel, Appendix, The Unifying Axiom.docx as a Writer documen
 ✦ All .docx files in ~/Documents/ and its subdirectories have been converted to PDF.
 
 The new PDF files are located in the same directory as the original .docx files, following the naming convention established in the previous step. The conversion was performed using LibreOffice in headless mode.
+
+## How to Add Examples
+More examples are in the [`examples/`](examples/) folder.
+
+*   Add plain text transcripts or markdown to the `examples/` folder. Name files descriptively.
+*   Include a short header line describing the goal and any assumptions (distribution, desktop session, root access).
+*   Avoid including secrets, credentials, or personal data in examples.
+
+## Safety & Privacy
+*   Always inspect the commands that the agent has proposed to run.
+*   Use a separate test environment when possible.
+*   Do not run commands you don't understand.
