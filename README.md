@@ -1,10 +1,11 @@
 # AI-Shell
-AI-Shell is a command-line interface powered by AI. It allows you to describe tasks in natural language, and the AI will generate and execute the necessary shell commands and scripts to accomplish them. This workspace is set up for Linux with GNOME on Wayland and the Fish shell.
+AI-Shell is a command-line interface powered by AI. It allows you to describe tasks in natural language, and the AI will generate and execute the necessary shell commands and scripts to accomplish them. It works on any Linux system; each machine records its exact local setup in a git-ignored `SYSTEM.md` file that agents read once per session.
 
 ## Features
 *   **Natural Language Commands:** Describe what you want to do in plain English.
 *   **Local Execution:** All commands are executed safely within your local environment.
 *   **Intelligent Tooling:** The AI can write and execute scripts (like Python) when a simple shell command is not enough.
+*   **Portable Across Linux Setups:** Local machine details live in git-ignored `SYSTEM.md`, while setup-specific write-ups (`Docs/`) and reusable scripts (`scripts/`) can be committed to Git for reuse and future extension.
 *   **Persistent Memory:** The agent records what was done in [MEMORY.md](MEMORY.md), so later sessions can pick up from it.
 
 ## Quick Start
@@ -28,6 +29,9 @@ To run it as a user service:
 ```sh
 systemctl --user enable --now /full/path/to/scripts/battery-monitor.service
 ```
+
+## VS Code Install Script
+[scripts/install-vscode-linux.sh](scripts/install-vscode-linux.sh) installs Microsoft Visual Studio Code from Microsoft's official apt repository for the detected architecture and applies the `--no-sandbox` launch workaround on proot/Termux:X11 setups. See [Docs/VS Code on Ubuntu in Termux X11.md](Docs/VS%20Code%20on%20Ubuntu%20in%20Termux%20X11.md) for the setup, verification, security trade-off, and undo steps.
 
 ## Example of Usage 1
 Here's an example of what you can do with AI-Shell. The user provided the following prompt:

@@ -21,3 +21,6 @@ x.env
 .DS_Store
 Thumbs.db
 tmp/
+
+# Local machine details (per-machine, never committed)
+SYSTEM.md
