@@ -33,6 +33,13 @@ systemctl --user enable --now /full/path/to/scripts/battery-monitor.service
 ## VS Code Install Script
 [scripts/install-vscode-linux.sh](scripts/install-vscode-linux.sh) installs Microsoft Visual Studio Code from Microsoft's official apt repository for the detected architecture and applies the `--no-sandbox` launch workaround on proot/Termux:X11 setups. See [Docs/VS Code on Ubuntu in Termux X11.md](Docs/VS%20Code%20on%20Ubuntu%20in%20Termux%20X11.md) for the setup, verification, security trade-off, and undo steps.
 
+## Fish Prompt
+[scripts/fish_prompt.fish](scripts/fish_prompt.fish) provides the custom multiline Fish prompt (grey separator line, bold light-blue full path, green `$ `). To install it on another machine:
+
+```fish
+cp scripts/fish_prompt.fish ~/.config/fish/functions/fish_prompt.fish
+```
+
 ## Example of Usage 1
 Here's an example of what you can do with AI-Shell. The user provided the following prompt:
 
